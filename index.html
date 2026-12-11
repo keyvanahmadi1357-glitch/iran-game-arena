@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152e">
+<title>Iran Game Arena</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:linear-gradient(145deg,#17152e,#25204b);
+ color:white;
+ min-height:100vh;
+}
+header{
+ padding:25px 15px;
+ text-align:center;
+ background:#211d43;
+ border-bottom:2px solid #ffca58;
+}
+header h1{margin:0;color:#ffca58;font-size:25px}
+header p{font-size:12px;color:#c9c5e4}
+button{
+ border:0;border-radius:13px;padding:14px;
+ font-size:15px;font-weight:bold;
+ cursor:pointer;
+}
+.lang{
+ background:#38335d;color:white;
+ margin-top:12px;
+}
+.container{max-width:480px;margin:auto;padding:20px}
+h2{text-align:center;font-size:20px}
+.game{
+ margin:20px 0;
+ padding:22px 15px;
+ border-radius:20px;
+ text-align:center;
+ background:linear-gradient(140deg,#37306b,#252044);
+ border:1px solid #6559a1;
+}
+.emoji{font-size:55px}
+.game h3{font-size:22px;margin:12px}
+.game p{color:#d4d0ec;font-size:13px}
+.play{
+ width:100%;
+ background:linear-gradient(90deg,#ffb52e,#ffe17a);
+ color:#292044;
+ margin-top:12px;
+}
+.option{
+ display:block;width:100%;
+ margin:12px 0;
+ background:#393361;color:white;
+ border:1px solid #7669b0;
+}
+.back{
+ background:#514a79;color:white;
+ width:100%;margin-top:15px;
+}
+#screen{text-align:center}
+.hidden{display:none}
+footer{
+ text-align:center;padding:25px;
+ color:#aaa4c8;font-size:11px
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎮 IRAN GAME ARENA</h1>
+<p>PLAY • CONNECT • ENJOY</p>
+<button class="lang" onclick="changeLang()">English / فارسی</button>
+</header>
+
+<main class="container">
+
+<section id="home">
+<h2 id="welcome">به دنیای بازی خوش آمدید!</h2>
+
+<div class="game">
+<div class="emoji">🎲</div>
+<h3 id="ludoTitle">منچ چندنفره</h3>
+<p id="ludoDesc">رقابت آنلاین با دوستان</p>
+<button class="play" onclick="show('ludo')"
+id="ludoBtn">ورود به منچ</button>
+</div>
+
+<div class="game">
+<div class="emoji">⭕</div>
+<h3 id="dozTitle">دوز ایرانی</h3>
+<p id="dozDesc">سه‌سنگ و دوازده‌سنگ</p>
+<button class="play" onclick="show('doz')"
+id="dozBtn">ورود به دوز</button>
+</div>
+</section>
+
+<section id="ludo" class="hidden">
+<h2 id="ludoHeading">انتخاب تعداد بازیکنان</h2>
+<button class="option" onclick="choose(2)">👥 ۲ نفره</button>
+<button class="option" onclick="choose(3)">👥 ۳ نفره</button>
+<button class="option" onclick="choose(4)">👥 ۴ نفره</button>
+<button class="back" onclick="show('home')">بازگشت</button>
+</section>
+
+<section id="doz" class="hidden">
+<h2 id="dozHeading">انتخاب نوع بازی</h2>
+<button class="option" onclick="selectDoz('سه‌سنگ')">⭕ سه‌سنگ</button>
+<button class="option" onclick="selectDoz('دوازده‌سنگ')">⭕ دوازده‌سنگ</button>
+<button class="back" onclick="show('home')">بازگشت</button>
+</section>
+
+<section id="screen" class="hidden">
+<div class="game">
+<div class="emoji">🎮</div>
+<h2 id="selection">انتخاب شما</h2>
+<p>بخش بازی در مراحل بعدی ساخته خواهد شد.</p>
+<button class="back" onclick="show('home')">بازگشت به صفحه اصلی</button>
+</div>
+</section>
+
+</main>
+
+<footer>IRAN GAME ARENA © 2026</footer>
+
+<script>
+let english=false;
+
+function show(id){
+ document.querySelectorAll('main section')
+ .forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+}
+
+function choose(n){
+ document.getElementById('selection').textContent=
+ english?'Ludo - '+n+' Players':'منچ '+n+' نفره';
+ show('screen');
+}
+
+function selectDoz(name){
+ document.getElementById('selection').textContent=
+ english?'Doz - '+name:name;
+ show('screen');
+}
+
+function changeLang(){
+ english=!english;
+ document.documentElement.lang=english?'en':'fa';
+ document.documentElement.dir=english?'ltr':'rtl';
+
+ document.getElementById('welcome').textContent=
+ english?'Welcome to the Game World!':'به دنیای بازی خوش آمدید!';
+ document.getElementById('ludoTitle').textContent=
+ english?'Multiplayer Ludo':'منچ چندنفره';
+ document.getElementById('ludoDesc').textContent=
+ english?'Play online with friends':'رقابت آنلاین با دوستان';
+ document.getElementById('ludoBtn').textContent=
+ english?'Play Ludo':'ورود به منچ';
+ document.getElementById('dozTitle').textContent=
+ english?'Iranian Doz':'دوز ایرانی';
+ document.getElementById('dozDesc').textContent=
+ english?'Three Stones and Twelve Stones':'سه‌سنگ و دوازده‌سنگ';
+ document.getElementById('dozBtn').textContent=
+ english?'Play Doz':'ورود به دوز';
+ document.getElementById('ludoHeading').textContent=
+ english?'Choose Number of Players':'انتخاب تعداد بازیکنان';
+ document.getElementById('dozHeading').textContent=
+ english?'Choose Game Type':'انتخاب نوع بازی';
+ document.querySelectorAll('.option')[0].textContent=
+ english?'2 Players':'👥 ۲ نفره';
+ document.querySelectorAll('.option')[1].textContent=
+ english?'3 Players':'👥 ۳ نفره';
+ document.querySelectorAll('.option')[2].textContent=
+ english?'4 Players':'👥 ۴ نفره';
+}
+</script>
+</body>
+</html>
